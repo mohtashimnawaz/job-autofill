@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Job Profile Autofill</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">J</div>
+      <div>
+        <h1>Job Profile</h1>
+        <p>Autofill, with you in control.</p>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Extension sections">
+      <button class="tab active" type="button" data-panel="profile">Your profile</button>
+      <button class="tab" type="button" data-panel="fill">Fill a page</button>
+    </nav>
+
+    <main>
+      <section id="profile-panel" class="panel">
+        <form id="profile-form">
+          <section class="form-section">
+            <h2>Contact details</h2>
+            <div class="field-grid">
+              <label>First name<input name="firstName" autocomplete="given-name"></label>
+              <label>Last name<input name="lastName" autocomplete="family-name"></label>
+              <label>Email<input name="email" type="email" autocomplete="email"></label>
+              <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+              <label class="wide">Location<input name="location" autocomplete="address-level2" placeholder="City, region"></label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <h2>Links</h2>
+            <div class="field-grid">
+              <label class="wide">Personal website<input name="website" type="url" placeholder="https://"></label>
+              <label class="wide">LinkedIn<input name="linkedin" type="url" placeholder="https://linkedin.com/in/"></label>
+              <label class="wide">GitHub<input name="github" type="url" placeholder="https://github.com/"></label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-heading">
+              <div><h2>Work history</h2><p class="hint">Add your most recent role first.</p></div>
+              <button class="secondary small" type="button" data-add="work">Add role</button>
+            </div>
+            <div id="work-list" class="entry-list"></div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-heading">
+              <div><h2>Education</h2><p class="hint">Add your most recent education first.</p></div>
+              <button class="secondary small" type="button" data-add="education">Add education</button>
+            </div>
+            <div id="education-list" class="entry-list"></div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-heading">
+              <div><h2>Custom answers</h2><p class="hint">Save answers to match common application questions.</p></div>
+              <button class="secondary small" type="button" data-add="answer">Add answer</button>
+            </div>
+            <div id="answer-list" class="entry-list"></div>
+          </section>
+
+          <div class="form-footer">
+            <span id="save-status" class="status" role="status">Saved on this device</span>
+            <button class="primary" type="submit">Save profile</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="fill-panel" class="panel hidden">
+        <div class="fill-intro">
+          <h2>Review before filling</h2>
+          <p>We’ll look for common application fields on the current page. Nothing is entered until you choose to fill it.</p>
+          <button id="scan-button" class="primary scan-button" type="button">Scan this page</button>
+          <p id="scan-status" class="status" role="status">Your profile is stored only in this browser.</p>
+        </div>
+        <div id="suggestions" class="suggestions"></div>
+        <div id="fill-footer" class="form-footer hidden">
+          <span id="fill-count" class="status"></span>
+          <button id="fill-button" class="primary" type="button">Fill selected fields</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
